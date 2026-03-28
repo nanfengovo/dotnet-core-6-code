@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": ".NET Launch SecondDemo.API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build SecondDemo.API",
+      "program": "${workspaceFolder}/Demo/SecondDemo.API/bin/Debug/net6.0/SecondDemo.API.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/Demo/SecondDemo.API",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "envFile": "${workspaceFolder}/Demo/SecondDemo.API/.env",
+      "launchBrowser": {
+        "enabled": false
+      }
+    }
+  ]
+}
