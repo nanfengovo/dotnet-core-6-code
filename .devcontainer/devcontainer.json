@@ -28,12 +28,16 @@
     "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,readonly",
     // 挂载配置目录（包含 Claude, Gemini 等 token）
     "source=${localEnv:HOME}/.config,target=/home/vscode/.config,type=bind",
-    "source=${localEnv:HOME}/.claude,target=/home/vscode/.claude,type=bind"
+    "source=${localEnv:HOME}/.claude,target=/home/vscode/.claude,type=bind",
+    "source=${localEnv:HOME}/.codex,target=/home/vscode/.codex,type=bind",
+    "source=${localEnv:HOME}/.gemini,target=/home/vscode/.gemini,type=bind"
   ],
   "containerEnv": {
     "ANTHROPIC_API_KEY": "${localEnv:ANTHROPIC_API_KEY}",
-    "GOOGLE_API_KEY": "${localEnv:GOOGLE_API_KEY}"
+    "GOOGLE_API_KEY": "${localEnv:GOOGLE_API_KEY}",
+    "GEMINI_API_KEY": "${localEnv:ANTHROPIC_API_KEY}",
+    "OPENAI_API_KEY": "${localEnv:ANTHROPIC_API_KEY}"  
   },
   // 建议在创建后自动更新一次 npm 工具
-  "postCreateCommand": "npm install -g @anthropic-ai/claude-code codex-cli"
+  "postCreateCommand": "npm install -g @anthropic-ai/claude-code @openai/codex @google/gemini-cli opencode-ai"
 }
