@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- 引入 Vue3 -->
+<script src="https://cdn.jsdelivr.net/npm/vue@3.2.0/dist/vue.global.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div id="app">
+        {{userName}}
+        <button @click="onGetValue">获取数据</button>
+    </div>
+    <script>
+        const {createApp,ref} = Vue;
+        const app = createApp({
+                setup(){
+                    const userName = ref("feng");
+                    // const onGetValue = () =>{
+                    //     var result = axios.get("http://localhost:5187/api/Test/Get");
+                    //     userName.Value = result;
+                    //     console.log(userName);
+                    // }
+                        const onGetValue = () =>{
+                        axios.post("http://localhost:5188/api/Test/Post",{i:1,name:"1"})
+                        .then(
+                            res =>{
+                                userName.value = res.data;
+                                 console.log(res)
+                                }); 
+                    }
+                    return {userName,onGetValue}
+                } 
+        })
+        app.mount("#app");  
+    </script>
+</body>
+</html>
